@@ -1,0 +1,31 @@
+{
+  "name": "taskboard-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src/**/*.ts",
+    "db:generate": "drizzle-kit generate:pg --schema=src/database/schema.ts",
+    "db:migrate": "node -e \"require('dotenv').config({ path: '../../.env.local' }); const { Pool } = require('pg'); const fs = require('fs'); const pool = new Pool({ connectionString: process.env.DATABASE_URL }); pool.query(fs.readFileSync('src/database/migrations/001_init.sql', 'utf8')).then(() => { console.log('Migration done'); pool.end(); }).catch(e => { console.error(e.message); pool.end(); });\""
+  },
+  "dependencies": {
+    "@taskboard/core": "workspace:*",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "drizzle-orm": "^0.29.0",
+    "express": "^4.18.2",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/pg": "^8.11.4",
+    "drizzle-kit": "^0.20.10",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.2"
+  }
+}

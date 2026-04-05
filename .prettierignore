@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.turbo/
+.svelte-kit/
+.env
+.env.local
+.env.*.local
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+.vscode/
+*.log
